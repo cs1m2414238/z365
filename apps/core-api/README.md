@@ -24,3 +24,5 @@ On Windows, use `mvnw.cmd` and point `JAVA_HOME` at JDK 21. Database settings ar
 CI uses JDK 21 and PostgreSQL. Set `PROFILE_TEST_DB_URL`, `PROFILE_TEST_DB_USER`, and `PROFILE_TEST_DB_PASSWORD` to exercise the profile flow against a disposable PostgreSQL database. The existing container startup test runs when Docker is available.
 
 The `auth`, `users`, and `integrations` modules implement account sessions, developer profiles, and verified provider imports. The existing `challenges` module remains available. See [API inventory, migrations and provider limits](../../docs/profile-foundation.md).
+
+The `questions` module adds immutable question versions, community authoring, independent review, source filters, real submissions, audit history and the official draft collection. Flyway V6–V7 add the question schema. COMPREHENSION grading is deterministic and backend-only. Code execution is disabled by default (`RUNNER_ENABLED=false`); it requires a separately qualified Linux gVisor service. See [Question Studio operations](../../docs/question-studio.md).

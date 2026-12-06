@@ -11,6 +11,9 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 
 import java.time.Instant;
 import java.util.HashMap;
@@ -20,6 +23,12 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    @ExceptionHandler({MethodArgumentTypeMismatchException.class,MissingRequestHeaderException.class,MissingServletRequestParameterException.class})
+    public ResponseEntity<ErrorResponse> handleInvalidParameters(Exception ex,HttpServletRequest request) {
+        return ResponseEntity.badRequest().body(ErrorResponse.builder().status(400).error("Bad Request")
+            .message("A required request header or parameter is missing or invalid.").path(request.getRequestURI()).build());
+    }
 
     @ExceptionHandler(ResponseStatusException.class)
     public ResponseEntity<ErrorResponse> handleStatus(ResponseStatusException ex, HttpServletRequest request) {

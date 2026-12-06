@@ -16,7 +16,7 @@ Z365/
 │   │   └── tests/          # Activity calendar and streak tests
 │   ├── core-api/           # Java 21, Spring Boot 4, Spring Modulith
 │   ├── agent-service/      # Python / FastAPI service
-│   └── runner/             # Isolated execution worker scaffold
+│   └── runner/             # Private gVisor execution worker (disabled by default)
 ├── packages/
 │   └── contracts/          # Shared TypeScript models and API envelope
 ├── infra/                  # Local PostgreSQL Docker Compose configuration
@@ -69,6 +69,12 @@ npm start          # Preview the production build on port 4173
 ```
 
 See [local development](docs/development.md), [architecture](docs/architecture.md), and the [coding profile roadmap](docs/plans/coding-profile.md).
+
+## Question bank and Question Studio
+
+`/questions` is the real backend-connected problem explorer; `/studio/questions` lets signed-in developers contribute private drafts. Official and Community questions share versioned evaluation, with separate source filters, author attribution, AI provenance and an independently reviewed Verified badge. COMPREHENSION is available end to end. Coding/debugging execution remains disabled until a separate gVisor runner qualifies; Testing and Engineering publication is gated.
+
+The built-in collection contains 40 AI-assisted comprehension drafts across DSA, framework code, debugging and testing concepts. A curator imports them through Studio; backend reference checks run before independent human publication. No accounts, approvals or published grades are seeded. See [Question Studio operations and APIs](docs/question-studio.md), [the implementation audit](docs/question-studio-audit.md), and [runner setup](apps/runner/README.md).
 
 ## Local database and core API
 

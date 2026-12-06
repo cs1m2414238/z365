@@ -50,14 +50,16 @@ class ProfileSecurityConfig {
     @Bean
     @Order(1)
     SecurityFilterChain profileSecurity(HttpSecurity http, UserDetailsService accountDetails, JsonMapper json,
-                                       @Value("${z365.web.origins}") List<String> origins) throws Exception {
+                                       @Value("${z365.web.origins}") List<String> origins,
+                                       @Value("${server.servlet.session.cookie.name:JSESSIONID}") String sessionCookieName) throws Exception {
         CorsConfiguration cors = new CorsConfiguration();
         cors.setAllowedOrigins(origins);
         cors.setAllowedMethods(List.of("GET", "HEAD", "POST", "PATCH", "DELETE", "OPTIONS"));
-        cors.setAllowedHeaders(List.of("Content-Type", "Accept", "X-CSRF-TOKEN"));
+        cors.setAllowedHeaders(List.of("Content-Type", "Accept", "X-CSRF-TOKEN", "Idempotency-Key"));
         cors.setAllowCredentials(true);
 
-        http.securityMatcher("/api/v1/auth/**", "/api/v1/users/**", "/api/v1/challenges/**")
+        http.securityMatcher("/api/v1/auth/**", "/api/v1/users/**", "/api/v1/challenges/**",
+                        "/api/v1/questions/**", "/api/v1/question-submissions/**", "/api/v1/studio/**")
                 .cors(config -> config.configurationSource(request -> cors))
                 .requestCache(cache -> cache.disable())
                 .userDetailsService(accountDetails)
@@ -65,6 +67,9 @@ class ProfileSecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/v1/auth/csrf").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/register").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/challenges/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/v1/questions", "/api/v1/questions/*").permitAll()
+                        .requestMatchers("/api/v1/studio/access").authenticated()
+                        .requestMatchers("/api/v1/studio/**").authenticated()
                         .requestMatchers("/api/v1/challenges/**").hasRole("ADMIN")
                         .requestMatchers("/api/v1/users/me", "/api/v1/users/me/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/v1/users/**").permitAll()
@@ -81,7 +86,7 @@ class ProfileSecurityConfig {
                                 error(json, request, response, HttpStatus.UNAUTHORIZED, "Invalid login or password.")))
                 .logout(logout -> logout
                         .logoutUrl("/api/v1/auth/logout")
-                        .deleteCookies("JSESSIONID")
+                        .deleteCookies(sessionCookieName)
                         .logoutSuccessHandler((request, response, authentication) -> response.setStatus(204)))
                 .addFilterBefore(new LoginRateLimit(json), UsernamePasswordAuthenticationFilter.class);
         return http.build();

@@ -13,33 +13,35 @@
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/sora": "^5.3.0",
+    "@monaco-editor/react": "^4.7.0",
     "@radix-ui/react-slot": "^1.2.4",
     "@tanstack/react-query": "^5.90.0",
     "@z365/contracts": "*",
+    "axios": "^1.21.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "1.66.0",
-    "axios": "^1.21.0",
-    "react-router-dom": "^7.18.5",
-    "zod": "^4.6.7",
+    "monaco-editor": "^0.57.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-router-dom": "^7.18.5",
     "recharts": "^3.6.0",
-    "tailwind-merge": "^3.3.1"
+    "tailwind-merge": "^3.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.1.0",
+    "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "axios-mock-adapter": "^2.1.0",
+    "jsdom": "^27.0.0",
     "tailwindcss": "^4.1.0",
     "typescript": "^5.9.3",
     "vite": "^8.3.5",
-    "@vitejs/plugin-react": "^6.2.1",
-    "vitest": "^5.1.0",
-    "axios-mock-adapter": "^2.1.0",
-    "@testing-library/react": "^16.3.0",
-    "@testing-library/user-event": "^14.6.1",
-    "jsdom": "^27.0.0"
+    "vitest": "^5.1.0"
   }
 }

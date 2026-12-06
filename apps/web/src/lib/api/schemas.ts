@@ -153,6 +153,8 @@ export const platformNameSchema = z.enum([
   "codechef",
   "gfg",
   "hackerrank",
+  "aws",
+  "google",
 ]);
 export const platformLinkSchema = z.object({
   platform: platformNameSchema,
@@ -160,8 +162,11 @@ export const platformLinkSchema = z.object({
     .string()
     .trim()
     .min(1)
-    .max(50)
-    .regex(/^[a-zA-Z0-9_.-]+$/, "Use a platform username, not a URL."),
+    .max(500)
+    .refine(
+      (value) => /^[a-zA-Z0-9_.-]{1,50}$/.test(value) || /^https:\/\/[^\s]+$/i.test(value),
+      "Enter a platform username or HTTPS profile link.",
+    ),
 });
 export const platformSchema = platformLinkSchema.extend({
   id: z.string().min(1),
@@ -172,6 +177,7 @@ export const platformSchema = platformLinkSchema.extend({
   status: z.enum(["pending", "verified", "error", "limited"]),
   rating: z.number().nonnegative().nullable(),
   rank: z.number().int().positive().nullable(),
+  selfReportedRating: z.number().int().min(0).max(2147483647).nullish(),
   lastSyncedAt: z.string().datetime({ offset: true }).nullable(),
   verificationCode: z.string().nullable().optional(),
   syncError: z.string().nullable().optional(),
@@ -209,6 +215,7 @@ export const profileFormSchema = z.object({
 });
 
 export const registrationSchema = z.object({
+  platformLinks: z.array(platformLinkSchema).max(6).optional(),
   username: usernameSchema,
   email: z.email().max(100),
   displayName: profileUpdateSchema.shape.displayName,

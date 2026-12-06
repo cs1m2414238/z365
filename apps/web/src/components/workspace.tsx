@@ -53,6 +53,7 @@ const navigation = [
   { name: "Home", href: "/home", icon: Home },
   { name: "Learn", href: "/learn", icon: BookOpen },
   { name: "Practice", href: "/practice", icon: CodeXml },
+  { name: "Questions", href: "/questions", icon: CodeXml },
   { name: "Projects", href: "/projects", icon: Layers3 },
   { name: "Labs", href: "/labs", icon: FlaskConical },
   { name: "Agents", href: "/agents", icon: Sparkles },
@@ -72,8 +73,14 @@ export function Workspace({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const pageTitle = dashboard.profileRoute
     ? "Coding profile"
-    : sectionNames[pathname.slice(1) as keyof typeof sectionNames] ||
-      "Your workspace";
+    : pathname.startsWith("/studio")
+      ? "Question Studio"
+      : pathname.startsWith("/questions")
+        ? "Question bank"
+        : pathname.startsWith("/submissions")
+          ? "Your submissions"
+          : sectionNames[pathname.slice(1) as keyof typeof sectionNames] ||
+            "Your workspace";
 
   useEffect(() => {
     return () => {
@@ -144,7 +151,7 @@ export function Workspace({ children }: { children: ReactNode }) {
           <div className="topbar-inner">
             <div className="header-brand">
               <Link
-                href="/"
+                href="/home"
                 className="brand header-logo"
                 aria-label="Z365 home"
               >
@@ -278,7 +285,8 @@ export function Workspace({ children }: { children: ReactNode }) {
           <nav className="nav-list" aria-label="Main navigation">
             {navigation.map(({ name, href, icon: Icon }) => {
               const active =
-                href === "/" ? dashboard.profileRoute : pathname === href;
+                href === "/" ? dashboard.profileRoute : pathname === href ||
+                href === "/questions" && /^\/(questions|submissions|studio)(\/|$)/.test(pathname);
               return (
                 <Link
                   key={name}
@@ -299,16 +307,18 @@ export function Workspace({ children }: { children: ReactNode }) {
           className={`workspace-main${dashboard.profileRoute ? " profile-workspace" : ""}`}
         >
           <main id="main-content" className="main-content">
-            {!dashboard.profileRoute && (
-              <div className="page-heading">
-                <div>
-                  <h1>
-                    {pageTitle}
-                    <span className="title-dot">.</span>
-                  </h1>
+            {!dashboard.profileRoute &&
+              pathname !== "/home" &&
+              !/^\/(questions|submissions|studio)(\/|$)/.test(pathname) && (
+                <div className="page-heading">
+                  <div>
+                    <h1>
+                      {pageTitle}
+                      <span className="title-dot">.</span>
+                    </h1>
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
             {children}
             <footer className="page-footer">
               <SourceControl />

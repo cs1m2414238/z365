@@ -9,7 +9,7 @@ function Assert-Exit([string]$Step) {
 }
 
 function Test-Url([string]$Url) {
-    try { return (Invoke-WebRequest -Uri $Url -TimeoutSec 2).StatusCode -eq 200 }
+    try { return (Invoke-WebRequest -Uri $Url -TimeoutSec 2 -UseBasicParsing).StatusCode -eq 200 }
     catch { return $false }
 }
 
@@ -20,7 +20,7 @@ if (Test-Path -LiteralPath (Join-Path $portableNode 'node.exe')) {
 if ((& node --version) -notmatch '^v26\.') { throw 'Install Node.js 26, then run this command again.' }
 
 $javaCandidates = @($JavaHome) + @(
-    Get-ChildItem -Path "$env:USERPROFILE/.jdks/*", "$env:ProgramFiles/Java/*", "$env:ProgramFiles/Microsoft/*", "$env:ProgramFiles/Eclipse Adoptium/*" -Directory -ErrorAction SilentlyContinue |
+    Get-ChildItem -Path "$env:USERPROFILE/.jdks/*", "$env:ProgramFiles/Java/*", "$env:ProgramFiles/Microsoft/*", "$env:ProgramFiles/Eclipse Adoptium/*", 'F:/Software/jdk*', 'F:/Software/*', 'C:/Software/*' -Directory -ErrorAction SilentlyContinue |
         Sort-Object Name -Descending | Select-Object -ExpandProperty FullName
 )
 $selectedJava = $null
@@ -46,8 +46,25 @@ if (-not (Test-Path -LiteralPath '.env')) {
         Set-Content -LiteralPath '.env' -Encoding utf8NoBOM
 }
 
-docker compose --env-file .env -f infra/docker-compose.yml up -d --wait --wait-timeout 120
-Assert-Exit 'PostgreSQL startup'
+$postgresListening = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners().Port -contains 5433
+if (-not $postgresListening) {
+    $dockerRunning = $false
+    if (Get-Command docker -ErrorAction SilentlyContinue) {
+        try {
+            & docker info 2>&1 | Out-Null
+            if ($LASTEXITCODE -eq 0) { $dockerRunning = $true }
+        } catch {}
+    }
+    if ($dockerRunning) {
+        docker compose --env-file .env -f infra/docker-compose.yml up -d --wait --wait-timeout 120
+        Assert-Exit 'PostgreSQL startup'
+    } elseif (Test-Path -LiteralPath (Join-Path $workspace '.tools/postgres-data')) {
+        & 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' -D (Join-Path $workspace '.tools/postgres-data') -l (Join-Path $workspace '.tools/local-logs/postgres-5433.log') -o '-p 5433 -h 127.0.0.1' start
+        Start-Sleep -Seconds 2
+    } else {
+        throw 'PostgreSQL is not running on port 5433, local data cluster is missing, and Docker is not running.'
+    }
+}
 
 $logDirectory = Join-Path $workspace '.tools/local-logs'
 New-Item -ItemType Directory -Path $logDirectory -Force | Out-Null

@@ -13,7 +13,7 @@ export const defaultProfile: Profile = {
 };
 
 export const sectionNames = {
-  home: "Overview",
+  home: "Home",
   learn: "My learning",
   practice: "Practice",
   projects: "Projects",
@@ -269,6 +269,23 @@ export const resources: Resource[] = [
       "State and effects",
       "Server and client boundaries",
       "Build a dashboard",
+    ],
+  },
+  {
+    id: "cicd-pipelines",
+    section: "learn",
+    title: "CI/CD pipelines in practice",
+    description:
+      "Write GitHub Actions workflows, Maven and npm build gates, test databases, and safe release pipelines.",
+    tag: "Learning path",
+    meta: "10 lessons · Intermediate",
+    progress: 0,
+    color: "pink",
+    steps: [
+      "Workflow triggers, runners, and YAML structure",
+      "Dependency caching and Maven/npm build lifecycles",
+      "Service containers and database health checks",
+      "Turn CI quality gates into a CD release pipeline",
     ],
   },
   {

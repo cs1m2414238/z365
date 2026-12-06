@@ -1,0 +1,3442 @@
+[
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Lower bound with duplicates",
+    "statement": "Find the first index whose value is at least target.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "DSA",
+      "Binary Search"
+    ],
+    "starterCode": {},
+    "contextCode": "const a = [1, 3, 3, 7];\nlet lo = 0, hi = a.length;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi) / 2);\n  if (a[mid] < 3) lo = mid + 1;\n  else hi = mid;\n}\nconsole.log(lo);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What does this search return?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "First qualifying index"
+          },
+          {
+            "id": "b",
+            "text": "Last matching index"
+          },
+          {
+            "id": "c",
+            "text": "Number of matches"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "1"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "1"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "The half-open interval preserves the first qualifying candidate. Equality moves the upper bound rather than skipping the earlier duplicate.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Prefix sums over a half-open range",
+    "statement": "The prefix array includes an initial zero.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "DSA",
+      "Prefix Sums"
+    ],
+    "starterCode": {},
+    "contextCode": "const a = [2, 4, 1, 3];\nconst p = [0];\nfor (const x of a) p.push(p.at(-1) + x);\nconsole.log(p[4] - p[1]);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which range is being summed?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "Indices 0 through 3"
+          },
+          {
+            "id": "c",
+            "text": "Indices 1 through 4 inclusive"
+          },
+          {
+            "id": "a",
+            "text": "Indices 1 through 3"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "8"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "8"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Each prefix entry sums elements before its index. Subtracting two entries removes the earlier prefix and leaves a half-open range.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "A sliding window shrinks",
+    "statement": "All values are positive; inspect the shrink condition.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "DSA",
+      "Sliding Window"
+    ],
+    "starterCode": {},
+    "contextCode": "a = [2, 1, 3]\nleft = total = 0\nbest = 10\nfor right, value in enumerate(a):\n    total += value\n    while total >= 4:\n        best = min(best, right - left + 1)\n        total -= a[left]\n        left += 1\nprint(best)",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why can the left edge move forward safely?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "The array is sorted"
+          },
+          {
+            "id": "a",
+            "text": "Positive values make removal decrease the sum"
+          },
+          {
+            "id": "b",
+            "text": "Every window has the same sum"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "2"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "2"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Positivity makes the window sum monotonic when either edge advances. Repeated shrinking checks shorter qualifying windows before the invariant stops holding.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "BFS visits once",
+    "statement": "The start node is marked when enqueued.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "DSA",
+      "Graphs"
+    ],
+    "starterCode": {},
+    "contextCode": "from collections import deque\ng = {0: [1, 2], 1: [2], 2: []}\nseen = {0}\nq = deque([0])\nwhile q:\n    v = q.popleft()\n    for n in g[v]:\n        if n not in seen:\n            seen.add(n)\n            q.append(n)\nprint(len(seen))",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What prevents duplicate queue entries?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Marking a node before enqueuing it"
+          },
+          {
+            "id": "b",
+            "text": "Sorting each adjacency list"
+          },
+          {
+            "id": "c",
+            "text": "Removing all graph edges"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "3"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "3"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A visited set checked at discovery time prevents multiple parents from enqueueing the same node. FIFO traversal then processes each reachable node once.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Aliasing after array assignment",
+    "statement": "Both variables initially refer to one array.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "JavaScript",
+      "References"
+    ],
+    "starterCode": {},
+    "contextCode": "const first = [1, 2];\nconst second = first;\nsecond.push(3);\nconsole.log(first.length);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What does the assignment copy?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "A deep copy of the array"
+          },
+          {
+            "id": "c",
+            "text": "An immutable snapshot"
+          },
+          {
+            "id": "a",
+            "text": "The reference to the array"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "3"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "3"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Assigning an object variable preserves a shared reference. Mutating through either reference changes the same object; declaring a variable const does not freeze its contents.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Copying the outer array",
+    "statement": "The spread syntax copies one array level.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "JavaScript",
+      "Immutability"
+    ],
+    "starterCode": {},
+    "contextCode": "const a = [[1], [2]];\nconst b = [...a];\nb[0].push(9);\nconsole.log(a[0].length);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which objects remain shared?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "No objects remain shared"
+          },
+          {
+            "id": "a",
+            "text": "The nested arrays"
+          },
+          {
+            "id": "b",
+            "text": "Only the outer array"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "2"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "2"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A shallow copy creates a distinct outer container while retaining references to nested objects. Nested mutation therefore remains observable through the original outer array.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Falsy values and nullish fallback",
+    "statement": "Distinguish nullish values from other falsy values.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "JavaScript",
+      "Operators"
+    ],
+    "starterCode": {},
+    "contextCode": "const count = 0;\nconst result = count ?? 10;\nconsole.log(result);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "When does the fallback apply?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Only for null or undefined"
+          },
+          {
+            "id": "b",
+            "text": "For every falsy value"
+          },
+          {
+            "id": "c",
+            "text": "Whenever the value is zero"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "0"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "0"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Nullish coalescing preserves valid falsy values such as zero, false, and an empty string. This differs from logical OR, which falls back for every falsy value.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Await preserves local order",
+    "statement": "The first log occurs before the resolved promise continuation.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "JavaScript",
+      "Async"
+    ],
+    "starterCode": {},
+    "contextCode": "async function work() {\n  console.log('A');\n  await Promise.resolve();\n  console.log('B');\n}\nwork();\nconsole.log('C');",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why is the continuation delayed?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "Promise.resolve blocks the thread"
+          },
+          {
+            "id": "c",
+            "text": "async starts a new OS process"
+          },
+          {
+            "id": "a",
+            "text": "await yields until a microtask continuation"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Write the three letters in log order without spaces.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "ACB"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "ACB"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "An async function executes synchronously until its first suspension. The caller continues, and the awaited continuation runs later through the promise microtask queue.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Map replaces a key",
+    "statement": "Map keys are unique within one map.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "JavaScript",
+      "Collections"
+    ],
+    "starterCode": {},
+    "contextCode": "const m = new Map();\nm.set('x', 1);\nm.set('x', 2);\nconsole.log(m.size);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What does the second set do?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Deletes the map"
+          },
+          {
+            "id": "a",
+            "text": "Replaces the value for the existing key"
+          },
+          {
+            "id": "b",
+            "text": "Adds a duplicate key"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "1"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "1"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A map stores a single entry for each distinct key. Updating an existing key changes its associated value without increasing the number of entries.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Stable comparator intent",
+    "statement": "Read the comparator before reasoning about output.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "JavaScript",
+      "Sorting"
+    ],
+    "starterCode": {},
+    "contextCode": "const rows = [{n: 2}, {n: 10}, {n: 1}];\nrows.sort((a, b) => a.n - b.n);\nconsole.log(rows[0].n);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which ordering does this comparator request?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Ascending numeric order"
+          },
+          {
+            "id": "b",
+            "text": "Descending numeric order"
+          },
+          {
+            "id": "c",
+            "text": "Lexicographic string order"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "1"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "1"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "The sign of a numeric difference orders the compared values numerically. An explicit comparator avoids the default string-based ordering used by JavaScript arrays.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Python slice is independent",
+    "statement": "The elements are integers, with no nested mutable objects.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "Python",
+      "Collections"
+    ],
+    "starterCode": {},
+    "contextCode": "a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(len(a))",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What does slicing create here?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "A reference to the same list"
+          },
+          {
+            "id": "c",
+            "text": "A read-only view"
+          },
+          {
+            "id": "a",
+            "text": "A new outer list"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "3"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "3"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A full list slice allocates a new list containing the same element references. Appending affects the new container without changing the length of the original container.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Python default argument lifetime",
+    "statement": "Default expressions are evaluated when the function is defined.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "Python",
+      "Debugging"
+    ],
+    "starterCode": {},
+    "contextCode": "def add(value, items=[]):\n    items.append(value)\n    return len(items)\nadd(1)\nprint(add(2))",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why does state persist between calls?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Python caches all function results"
+          },
+          {
+            "id": "a",
+            "text": "Both calls reuse the same default list"
+          },
+          {
+            "id": "b",
+            "text": "Each call creates a new list"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "2"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "2"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A mutable default object is shared across calls that omit that argument. A None default followed by per-call allocation avoids unintended accumulation.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Python comprehension scope",
+    "statement": "Use Python 3 semantics.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "Python",
+      "Scope"
+    ],
+    "starterCode": {},
+    "contextCode": "x = 10\nvalues = [x * 2 for x in range(3)]\nprint(x)",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Where does the comprehension iteration variable live?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "In the comprehension's own scope"
+          },
+          {
+            "id": "b",
+            "text": "In the surrounding module scope"
+          },
+          {
+            "id": "c",
+            "text": "In the builtins namespace"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "10"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "10"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Python 3 comprehensions have their own iteration scope. Reusing an outer variable name for iteration does not overwrite that outer binding.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Dictionary fallback is eager",
+    "statement": "Argument expressions are evaluated before a function call.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "Python",
+      "Evaluation"
+    ],
+    "starterCode": {},
+    "contextCode": "calls = []\ndef fallback():\n    calls.append('called')\n    return 9\ndata = {'x': 1}\nvalue = data.get('x', fallback())\nprint(len(calls))",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "When is fallback evaluated?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "Only when x is absent"
+          },
+          {
+            "id": "c",
+            "text": "Only when the returned value is None"
+          },
+          {
+            "id": "a",
+            "text": "Before get is called, even when x exists"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "1"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "1"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "The default argument to dict.get is an ordinary expression evaluated by the caller. It is not a lazy callback, so side effects occur before key lookup.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Java integer division",
+    "statement": "Both operands of the division are int literals.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Java",
+      "Numeric Types"
+    ],
+    "starterCode": {},
+    "contextCode": "double value = 5 / 2;\nSystem.out.println(value);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "When is the result converted to double?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Only when printing"
+          },
+          {
+            "id": "a",
+            "text": "After integer division has already occurred"
+          },
+          {
+            "id": "b",
+            "text": "Before either operand is evaluated"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What decimal value is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "2.0"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "2.0"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Operand types determine the division operation. Assigning an integer quotient to a double widens the already computed result rather than restoring the discarded fractional part.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Java immutable string result",
+    "statement": "String methods return a new value rather than mutating the receiver.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Java",
+      "Strings"
+    ],
+    "starterCode": {},
+    "contextCode": "String name = \"z365\";\nname.toUpperCase();\nSystem.out.println(name);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why does the original value stay unchanged?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "The returned string is ignored"
+          },
+          {
+            "id": "b",
+            "text": "toUpperCase mutates only the first character"
+          },
+          {
+            "id": "c",
+            "text": "String variables are always constants"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What text is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "z365"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "z365"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Strings are immutable. A transformation returns a value that must be assigned or used explicitly; invoking the method alone does not replace the variable's reference.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Java equals versus identity",
+    "statement": "The two constructor calls create distinct objects.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Java",
+      "Equality"
+    ],
+    "starterCode": {},
+    "contextCode": "String a = new String(\"code\");\nString b = new String(\"code\");\nSystem.out.println(a.equals(b));",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which comparison checks string content?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "=="
+          },
+          {
+            "id": "c",
+            "text": "hashCode alone"
+          },
+          {
+            "id": "a",
+            "text": "equals"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What boolean is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "true"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "true"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Reference identity and value equality answer different questions. String.equals compares character content even when the string objects were allocated independently.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Java finally still runs",
+    "statement": "The finally block does not throw or return.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Java",
+      "Control Flow"
+    ],
+    "starterCode": {},
+    "contextCode": "static int read() {\n    try { return 7; }\n    finally { System.out.print(\"F\"); }\n}\nSystem.out.print(read());",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "When does finally execute?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Never when try returns"
+          },
+          {
+            "id": "a",
+            "text": "Before the pending return completes"
+          },
+          {
+            "id": "b",
+            "text": "Only after an exception"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Write the printed characters without spaces.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "F7"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "F7"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A finally block runs during normal control transfer as well as exception unwinding. With no overriding return or throw, the previously computed return value is preserved.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "React functional state updates",
+    "statement": "Assume count is initially zero and these updates occur in one event handler.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "React",
+      "State"
+    ],
+    "starterCode": {},
+    "contextCode": "setCount(n => n + 1);\nsetCount(n => n + 1);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "How are functional updates applied?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Each receives the latest queued state"
+          },
+          {
+            "id": "b",
+            "text": "Both always receive the render's old value"
+          },
+          {
+            "id": "c",
+            "text": "React discards the second update"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is the next count?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "2"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "2"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Functional updaters compose through React's state update queue. Each function receives the result produced by the preceding queued update, avoiding stale render-value arithmetic.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "React effect cleanup",
+    "statement": "Consider a production component with one mount and one unmount.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "React",
+      "Effects"
+    ],
+    "starterCode": {},
+    "contextCode": "useEffect(() => {\n  const id = setInterval(tick, 1000);\n  return () => clearInterval(id);\n}, []);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What is the returned function used for?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "Running tick immediately"
+          },
+          {
+            "id": "c",
+            "text": "Setting the initial state"
+          },
+          {
+            "id": "a",
+            "text": "Cleaning up the interval on unmount"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the browser function that releases the timer.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "clearInterval"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "clearInterval"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Effects that allocate external resources should release them through cleanup. Timer cleanup prevents continued work after the component leaves the page.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "React copied state container",
+    "statement": "rows is the current array state.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "React",
+      "Immutability"
+    ],
+    "starterCode": {},
+    "contextCode": "setRows(previous => [...previous, {id: 3}]);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why create a new outer array?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "To prevent all future renders"
+          },
+          {
+            "id": "a",
+            "text": "To provide a new state reference without mutating the previous array"
+          },
+          {
+            "id": "b",
+            "text": "To deep-clone every object"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the array syntax used to copy its elements.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "spread"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "spread"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Creating a fresh state container preserves the previous snapshot and gives React a changed reference. Existing nested objects are still shared unless copied separately.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Express middleware flow",
+    "statement": "Assume no other middleware ends the response.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Express",
+      "HTTP"
+    ],
+    "starterCode": {},
+    "contextCode": "app.use((req, res, next) => {\n  req.started = true;\n  next();\n});\napp.get('/health', (req, res) => res.send('ok'));",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What allows the route handler to run?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Calling next"
+          },
+          {
+            "id": "b",
+            "text": "Assigning req.started"
+          },
+          {
+            "id": "c",
+            "text": "Returning undefined"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What response text does GET /health send?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "ok"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "ok"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Middleware continues through the chain by invoking next when it does not send a response itself. Omitting both response completion and continuation leaves a request unfinished.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Express errors leave normal flow",
+    "statement": "A matching four-argument error handler is registered after this middleware.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Express",
+      "Error Handling"
+    ],
+    "starterCode": {},
+    "contextCode": "app.use((req, res, next) => {\n  next(new Error('unavailable'));\n});",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which handler category receives control?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "The next ordinary route automatically"
+          },
+          {
+            "id": "c",
+            "text": "Only a global browser handler"
+          },
+          {
+            "id": "a",
+            "text": "Error-handling middleware"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "How many parameters identify Express error middleware?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "4"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "4"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Passing an error to next switches Express into error handling. Error middleware uses the error, request, response and next parameter signature.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "FastAPI validated request body",
+    "statement": "A request supplies a string that cannot be parsed as an integer.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "FastAPI",
+      "Validation"
+    ],
+    "starterCode": {},
+    "contextCode": "class Item(BaseModel):\n    quantity: int\n\n@app.post('/items')\ndef create(item: Item):\n    return {'quantity': item.quantity}",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What happens before the route function runs?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Client-side JavaScript execution"
+          },
+          {
+            "id": "a",
+            "text": "Request body validation"
+          },
+          {
+            "id": "b",
+            "text": "Automatic database insertion"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What HTTP status denotes this request validation failure?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "422"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "422"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "FastAPI uses the declared request model to parse and validate inputs before calling the route function. A validation failure returns a structured client error rather than executing business logic.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "FastAPI dependency caching",
+    "statement": "Within a single request, both dependency parameters use the same callable and default caching.",
+    "languages": [
+      "python3"
+    ],
+    "topics": [
+      "FastAPI",
+      "Dependencies"
+    ],
+    "starterCode": {},
+    "contextCode": "def get_config():\n    return object()\n\n@app.get('/check')\ndef check(a=Depends(get_config), b=Depends(get_config)):\n    return {'same': a is b}",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What is the default dependency cache scope?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "One request"
+          },
+          {
+            "id": "b",
+            "text": "The lifetime of every worker"
+          },
+          {
+            "id": "c",
+            "text": "One value per application installation"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What boolean is returned for same?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "true"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "true"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "FastAPI normally reuses a resolved dependency within the same request. This does not make the dependency a process-wide singleton across unrelated requests.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Spring constructor injection",
+    "statement": "The service has a single constructor and the repository is a registered bean.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Spring Boot",
+      "Dependency Injection"
+    ],
+    "starterCode": {},
+    "contextCode": "@Service\nclass CatalogService {\n    private final CatalogRepository repository;\n    CatalogService(CatalogRepository repository) {\n        this.repository = repository;\n    }\n}",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "How is the repository supplied?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "By manually calling the constructor from a controller"
+          },
+          {
+            "id": "c",
+            "text": "By creating a repository for every field read"
+          },
+          {
+            "id": "a",
+            "text": "By the dependency injection container"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the injection style.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "constructor injection"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "constructor injection"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A single constructor expresses the service's required dependencies and supports final fields. Spring resolves the registered collaborator when constructing the service bean.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "HARD",
+    "title": "Spring transaction proxy boundary",
+    "statement": "Assume standard proxy-based transaction management; outer is invoked through the proxy and is not transactional.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Spring Boot",
+      "Transactions"
+    ],
+    "starterCode": {},
+    "contextCode": "public void outer() { inner(); }\n@Transactional\npublic void inner() { save(); }",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why might inner not start a transaction here?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "save always disables transactions"
+          },
+          {
+            "id": "a",
+            "text": "Self-invocation bypasses the proxy interceptor"
+          },
+          {
+            "id": "b",
+            "text": "Transactions cannot apply to methods"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the call pattern causing the bypass.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "self-invocation"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "self-invocation"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "With proxy-based interception, transaction advice applies to calls crossing the proxy boundary. A direct call on the same instance does not cross that boundary.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Spring singleton shared state",
+    "statement": "This bean uses Spring's default singleton scope in a multi-request application.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Spring Boot",
+      "Concurrency"
+    ],
+    "starterCode": {},
+    "contextCode": "@Service\nclass Counter {\n    int value;\n    void increment() { value++; }\n}",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What is the concurrency concern?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Requests share a non-atomic mutable increment"
+          },
+          {
+            "id": "b",
+            "text": "Every request automatically gets an independent bean"
+          },
+          {
+            "id": "c",
+            "text": "Singleton scope serializes method calls"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the usual defect category.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "race condition"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "race condition"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Singleton scope shares a bean; it does not serialize access or make fields thread safe. A read-modify-write operation can lose updates under concurrent access.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "JUnit asserts the observable result",
+    "statement": "The intended behavior is summing both operands.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Testing",
+      "JUnit"
+    ],
+    "starterCode": {},
+    "contextCode": "@Test\nvoid addsNumbers() {\n    assertEquals(5, add(2, 3));\n}",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which implementation would this one test fail to detect?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "Always returning 0"
+          },
+          {
+            "id": "c",
+            "text": "Returning the first operand"
+          },
+          {
+            "id": "a",
+            "text": "Always returning 5"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What test design gap does that reveal?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "insufficient coverage"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "insufficient coverage"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "One happy-path example can pass even when an implementation returns a constant. Additional inputs and boundary cases help distinguish the intended behavior from plausible faulty implementations.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "A boundary assertion catches the bug",
+    "statement": "The requirement allows ages 18 and above.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Testing",
+      "Boundaries"
+    ],
+    "starterCode": {},
+    "contextCode": "function eligible(age) { return age > 18; }\nconsole.assert(eligible(19) === true);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Which input directly distinguishes the defect?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "25"
+          },
+          {
+            "id": "a",
+            "text": "18"
+          },
+          {
+            "id": "b",
+            "text": "19"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What comparison operator should include the threshold?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          ">="
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            ">="
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Boundary tests target the exact transition in a specification. An example strictly above the threshold cannot distinguish strict comparison from inclusive comparison.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "A test awaits asynchronous work",
+    "statement": "The test runner waits for a promise returned by an async test.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Testing",
+      "Async"
+    ],
+    "starterCode": {},
+    "contextCode": "test('loads a name', async () => {\n  const name = await loadName();\n  expect(name).toBe('Ada');\n});",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why await the operation?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "So the assertion uses the resolved value and failures remain in the test lifecycle"
+          },
+          {
+            "id": "b",
+            "text": "To force synchronous network I/O"
+          },
+          {
+            "id": "c",
+            "text": "To suppress promise rejection"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What keyword marks this test callback?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "async"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "async"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Returning or awaiting asynchronous work keeps it within the runner's lifecycle. Otherwise a test can finish before assertions or rejections from that work occur.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "An exception assertion needs a callback",
+    "statement": "The function throws immediately when called.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Testing",
+      "Exceptions"
+    ],
+    "starterCode": {},
+    "contextCode": "expect(() => parseBroken()).toThrow();",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why wrap the call in a function?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "To prevent the function from ever running"
+          },
+          {
+            "id": "c",
+            "text": "To convert the exception into a successful result"
+          },
+          {
+            "id": "a",
+            "text": "So the assertion framework can invoke and observe the throw"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the JavaScript function syntax used by the wrapper.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "arrow function"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "arrow function"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Exception assertions need control over the invocation that may throw. Evaluating the call before passing it to the assertion would throw outside that assertion's observation.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Checking a half-open loop",
+    "statement": "The loop visits valid array indices.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Debugging",
+      "Boundaries"
+    ],
+    "starterCode": {},
+    "contextCode": "const a = [4, 5, 6];\nlet total = 0;\nfor (let i = 0; i < a.length; i++) total += a[i];\nconsole.log(total);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why is the upper bound strict?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "The final element must be skipped"
+          },
+          {
+            "id": "a",
+            "text": "a.length is one past the last valid index"
+          },
+          {
+            "id": "b",
+            "text": "Arrays start at index 1"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "15"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "15"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Zero-based arrays end at length minus one. A strict upper bound visits every valid element without reading the one-past-the-end position.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "EASY",
+    "title": "Short-circuit guards access",
+    "statement": "The left operand is false.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Debugging",
+      "Control Flow"
+    ],
+    "starterCode": {},
+    "contextCode": "const user = null;\nconst allowed = user !== null && user.active;\nconsole.log(allowed);",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why is user.active not evaluated?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Logical AND short-circuits after a false left operand"
+          },
+          {
+            "id": "b",
+            "text": "Null values always have an active property"
+          },
+          {
+            "id": "c",
+            "text": "JavaScript catches all property errors"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What boolean is printed?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "false"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "false"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Logical AND evaluates its right operand only when the left operand is truthy. This permits a guard to prevent access through a null reference.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "HARD",
+    "title": "Lost updates are not atomic",
+    "statement": "Two threads each read zero before either stores its incremented result.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Debugging",
+      "Concurrency"
+    ],
+    "starterCode": {},
+    "contextCode": "// Thread A: read value; compute value + 1; store\n// Thread B: read value; compute value + 1; store\n// Initial shared value: 0",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What can both threads store?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "Two distinct values guaranteed by the scheduler"
+          },
+          {
+            "id": "c",
+            "text": "Only the original value"
+          },
+          {
+            "id": "a",
+            "text": "The same incremented value"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What final integer is possible after both stores?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "1"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "1"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A read-modify-write sequence is not automatically atomic. Interleaving separate reads and stores can overwrite one thread's update with another thread's equal result.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Idempotent resource replacement",
+    "statement": "Assume a conventional resource API with no additional side effects.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "HTTP",
+      "API Design"
+    ],
+    "starterCode": {},
+    "contextCode": "PUT /settings/theme\n{\"mode\":\"dark\"}\n\nPUT /settings/theme\n{\"mode\":\"dark\"}",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "What property should repeated identical replacements have?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "Guaranteed identical response timestamps"
+          },
+          {
+            "id": "a",
+            "text": "The same intended resource state as one replacement"
+          },
+          {
+            "id": "b",
+            "text": "A new theme resource for every retry"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name this request property.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "idempotency"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "idempotency"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Idempotency concerns the intended effect on resource state, not byte-for-byte identical responses. It supports safe retries when a client is uncertain whether an earlier request completed.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Optimistic locking rejects stale writes",
+    "statement": "The current stored revision is 8.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Databases",
+      "Concurrency"
+    ],
+    "starterCode": {},
+    "contextCode": "UPDATE profiles\nSET display_name = ?, revision = revision + 1\nWHERE id = ? AND revision = 7;",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "How many rows should this stale update affect?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Zero"
+          },
+          {
+            "id": "b",
+            "text": "Exactly one"
+          },
+          {
+            "id": "c",
+            "text": "All rows with the same display name"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "What integer is the current revision after this statement?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "8"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "8"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "An optimistic revision predicate checks whether the caller edited the current snapshot. A stale predicate matches no row, allowing the application to report a conflict without overwriting newer data.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Cache invalidation after a write",
+    "statement": "A client caches an earlier profile response under the same cache key.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Caching",
+      "Consistency"
+    ],
+    "starterCode": {},
+    "contextCode": "await api.updateProfile({displayName: 'Ada'});\nawait queryClient.invalidateQueries({queryKey: ['profile', id]});",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why invalidate after the successful write?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "b",
+            "text": "To undo the database write"
+          },
+          {
+            "id": "c",
+            "text": "To delete the account"
+          },
+          {
+            "id": "a",
+            "text": "To allow cached readers to refresh the changed data"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Which state is an unrefreshed earlier response?",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "stale"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "stale"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A successful write does not inherently update every cached reader. Invalidating the relevant key marks older cached data for refresh so the interface can converge on server state.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "HARD",
+    "title": "Pagination tie-breakers",
+    "statement": "Several rows may share the same creation timestamp.",
+    "languages": [
+      "java21"
+    ],
+    "topics": [
+      "Databases",
+      "Pagination"
+    ],
+    "starterCode": {},
+    "contextCode": "SELECT id, created_at FROM questions\nORDER BY created_at DESC, id DESC\nLIMIT 20;",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Why include id in the ordering?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "c",
+            "text": "To guarantee every timestamp is unique"
+          },
+          {
+            "id": "a",
+            "text": "To break timestamp ties deterministically"
+          },
+          {
+            "id": "b",
+            "text": "To filter out archived rows"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the ordering property supplied by a unique final key.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "determinism"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "determinism"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "A unique final ordering key resolves ties among rows that share earlier sort values. Deterministic ordering reduces unstable page boundaries, though concurrent writes still require an appropriate pagination strategy.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "COMPREHENSION",
+    "difficulty": "MEDIUM",
+    "title": "Hidden tests stay on the server",
+    "statement": "The browser submits code and displays a server-computed result.",
+    "languages": [
+      "javascript"
+    ],
+    "topics": [
+      "Security",
+      "Evaluation"
+    ],
+    "starterCode": {},
+    "contextCode": "POST /questions/q1/submissions\n{ \"versionId\": \"v3\", \"source\": \"...\" }\n// Response: verdict, score, public feedback",
+    "prompts": [
+      {
+        "id": "reason",
+        "text": "Where should private expected outputs be compared?",
+        "format": "SINGLE_CHOICE",
+        "choices": [
+          {
+            "id": "a",
+            "text": "Inside the trusted evaluation service, outside submitted code"
+          },
+          {
+            "id": "b",
+            "text": "Inside a browser bundle"
+          },
+          {
+            "id": "c",
+            "text": "In a public source map"
+          }
+        ],
+        "acceptedAnswers": [
+          "a"
+        ],
+        "weight": 2
+      },
+      {
+        "id": "detail",
+        "text": "Name the trust boundary between the browser and evaluator.",
+        "format": "SHORT_TEXT",
+        "choices": [],
+        "acceptedAnswers": [
+          "client-server"
+        ],
+        "weight": 1
+      }
+    ],
+    "tests": [],
+    "referenceSolutions": {},
+    "failureCases": [
+      {
+        "name": "Incorrect reasoning",
+        "answers": {
+          "reason": [
+            "b"
+          ],
+          "detail": [
+            "client-server"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      },
+      {
+        "name": "Incorrect concrete detail",
+        "answers": {
+          "reason": [
+            "a"
+          ],
+          "detail": [
+            "incorrect-fixture-answer"
+          ]
+        },
+        "source": "",
+        "language": "",
+        "expectedVerdict": "WRONG_ANSWER"
+      }
+    ],
+    "learnerExplanation": "Anything delivered to a browser can be inspected by its user. Private checks belong on the trusted side, while submitted programs run in isolated environments with no evaluator secrets.",
+    "timeLimitMs": 1000,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  }
+]

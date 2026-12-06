@@ -1,0 +1,5 @@
+FROM python:3.13-slim
+LABEL z365.sandbox.protocol="1" z365.sandbox.language="python3"
+COPY --chmod=0444 launch.py /opt/z365/launch.py
+USER 10001:10001
+WORKDIR /work

@@ -7,7 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -111,7 +111,7 @@ class ProfileController {
     }
 
     @PostMapping("/me/platforms")
-    ApiResponse<PlatformService.Connection> link(Principal principal, @Valid @RequestBody LinkPlatform request) {
+    ApiResponse<PlatformService.Connection> link(Principal principal, @Valid @RequestBody PlatformService.LinkRequest request) {
         return ApiResponse.success(platforms.link(profiles.ownProfile(principal.getName()).id(),
                 request.platform(), request.handle()));
     }
@@ -120,6 +120,12 @@ class ProfileController {
     @ResponseStatus(HttpStatus.ACCEPTED)
     ApiResponse<PlatformService.Connection> sync(Principal principal, @PathVariable String platform) {
         return ApiResponse.success(platforms.queue(profiles.ownProfile(principal.getName()).id(), platform));
+    }
+
+    @PatchMapping("/me/platforms/leetcode/{connectionId}/rating")
+    ApiResponse<PlatformService.Connection> saveLeetCodeRating(Principal principal, @PathVariable String connectionId,
+                                                              @Valid @RequestBody SelfReportedRating request) {
+        return ApiResponse.success(platforms.saveLeetCodeRating(principal.getName(), connectionId, request.rating()));
     }
 
     @DeleteMapping("/me/platforms/{platform}")
@@ -133,9 +139,8 @@ class ProfileController {
     }
 
     record PrivacySettings(@NotNull Boolean isPublic) {}
+    record SelfReportedRating(@PositiveOrZero Integer rating) {}
     record AccountDeletion(@NotBlank @Size(max = 72) String password) {}
-    record LinkPlatform(@NotBlank @Size(max = 16) String platform,
-                        @NotBlank @Size(max = 50) @Pattern(regexp = "[a-zA-Z0-9_.-]+") String handle) {}
     record UnrankedProfile(Integer score, String level, String methodology, List<Object> history,
                            List<Object> rankings) {}
 }

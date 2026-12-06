@@ -7,6 +7,9 @@ env/
 venv/
 ENV/
 
+# Text File 
+*.txt
+
 # Build outputs
 dist/
 build/

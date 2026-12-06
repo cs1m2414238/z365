@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.net.URI;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
@@ -30,6 +31,10 @@ public class PlatformService {
             "gfg", "https://www.geeksforgeeks.org/profile/",
             "codechef", "https://www.codechef.com/users/",
             "hackerrank", "https://www.hackerrank.com/");
+    private static final Map<String, List<String>> CREDENTIAL_HOSTS = Map.of(
+            "aws", List.of("skillbuilder.aws", "www.credly.com", "credly.com"),
+            "google", List.of("skills.google", "www.skills.google", "cloudskillsboost.google",
+                    "www.cloudskillsboost.google", "www.credly.com", "credly.com"));
     private static final String CONNECTION_SELECT = """
             SELECT a.*, (a.lease_id IS NOT NULL OR a.next_sync_at <= CURRENT_TIMESTAMP) AS syncing,
               (SELECT count(*) FROM external_activity e WHERE e.account_id = a.id
@@ -58,10 +63,7 @@ public class PlatformService {
 
     @Transactional
     public Connection link(String userId, String platform, String rawHandle) {
-        String handle = rawHandle.toLowerCase(Locale.ROOT);
-        if (!PROFILE_URLS.containsKey(platform) || !validHandle(platform, handle)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter a valid platform handle.");
-        }
+        String handle = profileReference(platform, rawHandle.strip());
         database.sql("""
                 INSERT INTO platform_accounts (id, user_id, platform, handle, verification_code)
                 VALUES (:id, :user, :platform, :handle, :code)
@@ -74,6 +76,16 @@ public class PlatformService {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Disconnect the existing account before changing its handle.");
         }
         return connection;
+    }
+
+    @Transactional
+    public Connection saveLeetCodeRating(String userId, String connectionId, Integer rating) {
+        int updated = database.sql("""
+                UPDATE platform_accounts SET self_reported_rating = :rating
+                WHERE user_id = :user AND platform = 'leetcode' AND id = :id
+                """).param("rating", rating, Types.INTEGER).param("user", userId).param("id", connectionId).update();
+        if (updated == 0) throw new ResourceNotFoundException("LeetCode connection not found.");
+        return ownConnection(userId, "leetcode");
     }
 
     @Transactional
@@ -209,14 +221,52 @@ public class PlatformService {
         String error = row.getString("last_error");
         String status = !supported(platform) ? "limited" : verified ? "verified" : error == null ? "pending" : "error";
         OffsetDateTime synced = row.getObject("last_synced_at", OffsetDateTime.class);
-        return new Connection(row.getString("id"), platform, handle, PROFILE_URLS.get(platform) + handle, status,
+        String url = CREDENTIAL_HOSTS.containsKey(platform) ? handle : PROFILE_URLS.get(platform) + handle;
+        return new Connection(row.getString("id"), platform, handle, url, status,
                 verified ? row.getObject("rating", Integer.class) : null, null,
                 synced == null ? null : synced.toInstant(), owner ? row.getString("verification_code") : null,
                 owner ? error : null, owner && row.getBoolean("syncing"),
                 verified ? row.getObject("coverage_from", LocalDate.class) : null,
                 verified && synced != null ? row.getLong("observed_actions") : null,
-                verified && synced != null && "codeforces".equals(platform) ? row.getLong("observed_solves") : null);
+                verified && synced != null && "codeforces".equals(platform) ? row.getLong("observed_solves") : null,
+                owner ? row.getObject("self_reported_rating", Integer.class) : null);
     }
+
+    private static String profileReference(String platform, String reference) {
+        try {
+            String base = PROFILE_URLS.get(platform);
+            if (reference.regionMatches(true, 0, "https://", 0, 8)) {
+                URI uri = URI.create(reference);
+                if (uri.getHost() != null && uri.getUserInfo() == null && uri.getPort() == -1) {
+                    String host = uri.getHost().toLowerCase(Locale.ROOT);
+                    String path = uri.getRawPath().replaceFirst("/+$", "");
+                    if (CREDENTIAL_HOSTS.getOrDefault(platform, List.of()).contains(host)
+                            && path.matches("/[a-zA-Z0-9/_-]+")) {
+                        return "https://" + host + path;
+                    }
+                    if (base != null) {
+                        URI expected = URI.create(base);
+                        String prefix = expected.getPath();
+                        if (host.replaceFirst("^www\\.", "").equals(expected.getHost().replaceFirst("^www\\.", ""))
+                                && path.startsWith(prefix)) {
+                            String handle = path.substring(prefix.length()).toLowerCase(Locale.ROOT);
+                            if (validHandle(platform, handle)) return handle;
+                        }
+                    }
+                }
+            } else if (base != null) {
+                String handle = reference.toLowerCase(Locale.ROOT);
+                if (validHandle(platform, handle)) return handle;
+            }
+        } catch (IllegalArgumentException ignored) {
+            // Malformed profile URL.
+        }
+        throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Enter a valid username or HTTPS profile link for the selected platform.");
+    }
+
+    public record LinkRequest(
+            @jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max = 16) String platform,
+            @jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Size(max = 500) String handle) {}
 
     private static boolean validHandle(String platform, String handle) {
         if ("github".equals(platform)) {
@@ -238,7 +288,8 @@ public class PlatformService {
 
     public record Connection(String id, String platform, String handle, String url, String status, Integer rating,
                              Integer rank, Instant lastSyncedAt, String verificationCode, String syncError,
-                             boolean syncing, LocalDate coverageFrom, Long observedActions, Long solvedProblems) {}
+                             boolean syncing, LocalDate coverageFrom, Long observedActions, Long solvedProblems,
+                             Integer selfReportedRating) {}
 
     public record DailyCount(LocalDate date, long count) {}
     public record RecentAction(String id, Instant occurredAt, String kind, String title, String platform, String url) {}

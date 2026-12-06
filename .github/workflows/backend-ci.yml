@@ -18,7 +18,7 @@ jobs:
           POSTGRES_USER: z365_user
           POSTGRES_PASSWORD: z365_password
         ports:
-          - 5432:5432
+          - 5432:5432l̥l̥
         options: >-
           --health-cmd pg_isready
           --health-interval 10s

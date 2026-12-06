@@ -1,0 +1,1 @@
+ALTER TABLE platform_accounts ALTER COLUMN handle TYPE VARCHAR(500);

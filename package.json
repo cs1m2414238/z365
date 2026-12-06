@@ -8,7 +8,7 @@
   ],
   "scripts": {
     "dev": "npm run dev --workspace=@z365/web",
-    "dev:local": "pwsh -NoProfile -File scripts/start-local.ps1",
+    "dev:local": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/start-local.ps1",
     "build": "npm run build --workspace=@z365/web",
     "start": "npm run start --workspace=@z365/web",
     "typecheck": "npm run typecheck --workspace=@z365/web",
@@ -16,6 +16,7 @@
     "db:up": "docker compose --env-file .env -f infra/docker-compose.yml up -d",
     "db:down": "docker compose --env-file .env -f infra/docker-compose.yml down"
   },
+  "overrides": { "dompurify": "3.4.17" },
   "engines": {
     "node": ">=26 <27"
   }

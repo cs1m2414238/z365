@@ -139,6 +139,14 @@ export const profileApi = {
       `/users/me/platforms/${encodeURIComponent(platform)}`,
     );
   },
+  saveLeetCodeRating: async (connectionId: string, rating: number | null) => {
+    const response = await write(
+      "patch",
+      `/users/me/platforms/leetcode/${encodeURIComponent(connectionId)}/rating`,
+      { rating },
+    );
+    return parseResponse(platformSchema, response.data);
+  },
   syncPlatform: async (platform: PlatformConnectionName) => {
     platformLinkSchema.shape.platform.parse(platform);
     const response = await write(

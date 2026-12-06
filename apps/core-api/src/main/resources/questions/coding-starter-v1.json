@@ -1,0 +1,197 @@
+[
+  {
+    "type": "CODING",
+    "difficulty": "EASY",
+    "title": "Sum the even integers",
+    "statement": "Read one line containing zero to 1,000 space-separated integers between −1,000,000 and 1,000,000. Print the sum of the even integers. Print 0 for an empty line.",
+    "topics": [
+      "Arrays",
+      "Python"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "starterCode": {
+      "python3": "import sys\n\n# Read input from sys.stdin and print your answer.\n"
+    },
+    "contextCode": "",
+    "prompts": [],
+    "tests": [
+      {
+        "id": "case-1",
+        "input": "1 2 3 4\n",
+        "expectedOutput": "6",
+        "visible": true
+      },
+      {
+        "id": "case-2",
+        "input": "-2 7 8\n",
+        "expectedOutput": "6",
+        "visible": true
+      },
+      {
+        "id": "case-3",
+        "input": "\n",
+        "expectedOutput": "0",
+        "visible": false
+      },
+      {
+        "id": "case-4",
+        "input": "-8 -6 3\n",
+        "expectedOutput": "-14",
+        "visible": false
+      }
+    ],
+    "referenceSolutions": {
+      "python3": "print(sum(n for n in map(int, input().split()) if n % 2 == 0))\n"
+    },
+    "failureCases": [
+      {
+        "name": "Sums every integer",
+        "source": "print(sum(map(int, input().split())))\n",
+        "language": "python3",
+        "answers": {}
+      },
+      {
+        "name": "Ignores negative even values",
+        "source": "print(sum(n for n in map(int, input().split()) if n > 0 and n % 2 == 0))\n",
+        "language": "python3",
+        "answers": {}
+      }
+    ],
+    "learnerExplanation": "An integer is even when its remainder modulo two is zero. Add only those integers; negative even integers contribute to the total too.",
+    "timeLimitMs": 1500,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "CODING",
+    "difficulty": "EASY",
+    "title": "Count distinct words",
+    "statement": "Read one line of zero to 1,000 whitespace-separated words made of ASCII letters. Count words without regard to case and print the number of distinct words.",
+    "topics": [
+      "Sets",
+      "Python"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "starterCode": {
+      "python3": "import sys\n\n# Read input from sys.stdin and print your answer.\n"
+    },
+    "contextCode": "",
+    "prompts": [],
+    "tests": [
+      {
+        "id": "case-1",
+        "input": "Tea tea coffee\n",
+        "expectedOutput": "2",
+        "visible": true
+      },
+      {
+        "id": "case-2",
+        "input": "a b c\n",
+        "expectedOutput": "3",
+        "visible": true
+      },
+      {
+        "id": "case-3",
+        "input": "\n",
+        "expectedOutput": "0",
+        "visible": false
+      },
+      {
+        "id": "case-4",
+        "input": "Z z Z x X\n",
+        "expectedOutput": "2",
+        "visible": false
+      }
+    ],
+    "referenceSolutions": {
+      "python3": "print(len(set(input().lower().split())))\n"
+    },
+    "failureCases": [
+      {
+        "name": "Keeps case distinctions",
+        "source": "print(len(set(input().split())))\n",
+        "language": "python3",
+        "answers": {}
+      },
+      {
+        "name": "Counts repeated words",
+        "source": "print(len(input().split()))\n",
+        "language": "python3",
+        "answers": {}
+      }
+    ],
+    "learnerExplanation": "Split the line on whitespace, convert each ASCII word to lowercase, and insert it into a set. The set size is the number of distinct words.",
+    "timeLimitMs": 1500,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  },
+  {
+    "type": "CODING",
+    "difficulty": "EASY",
+    "title": "Longest increasing run",
+    "statement": "Read one line containing zero to 1,000 space-separated integers between −1,000,000 and 1,000,000. Print the length of the longest contiguous strictly increasing run. Print 0 for an empty line.",
+    "topics": [
+      "Arrays",
+      "Python"
+    ],
+    "languages": [
+      "python3"
+    ],
+    "starterCode": {
+      "python3": "import sys\n\n# Read input from sys.stdin and print your answer.\n"
+    },
+    "contextCode": "",
+    "prompts": [],
+    "tests": [
+      {
+        "id": "case-1",
+        "input": "1 2 3 1 2\n",
+        "expectedOutput": "3",
+        "visible": true
+      },
+      {
+        "id": "case-2",
+        "input": "2 2 2\n",
+        "expectedOutput": "1",
+        "visible": true
+      },
+      {
+        "id": "case-3",
+        "input": "\n",
+        "expectedOutput": "0",
+        "visible": false
+      },
+      {
+        "id": "case-4",
+        "input": "9 7 -5 -4 -3 -2\n",
+        "expectedOutput": "4",
+        "visible": false
+      }
+    ],
+    "referenceSolutions": {
+      "python3": "values = list(map(int, input().split()))\nbest = run = int(bool(values))\nfor previous, current in zip(values, values[1:]):\n    run = run + 1 if current > previous else 1\n    best = max(best, run)\nprint(best)\n"
+    },
+    "failureCases": [
+      {
+        "name": "Counts the entire list",
+        "source": "print(len(input().split()))\n",
+        "language": "python3",
+        "answers": {}
+      },
+      {
+        "name": "Returns one for every nonempty list",
+        "source": "print(int(bool(input().split())))\n",
+        "language": "python3",
+        "answers": {}
+      }
+    ],
+    "learnerExplanation": "Begin with a best run and current run of one for nonempty input. Extend the current run only when the value increases, and reset it on ties or decreases.",
+    "timeLimitMs": 1500,
+    "memoryLimitMb": 128,
+    "aiAssisted": true
+  }
+]

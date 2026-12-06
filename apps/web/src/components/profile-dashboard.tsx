@@ -122,7 +122,7 @@ export function ProfileDashboard() {
     score:
       connection.status === "verified"
         ? connection.rating?.toLocaleString("en-US") || "—"
-        : "—",
+        : connection.selfReportedRating?.toLocaleString("en-US") ?? "—",
     rank:
       connection.status === "verified"
         ? connection.rank?.toLocaleString("en-US") || "—"
@@ -465,6 +465,9 @@ export function ProfileDashboard() {
                 </span>
               </a>
             ))}
+            {platforms.some((platform) => platform.selfReportedRating != null) && (
+              <p className="field-note">LeetCode contest rating is self-reported.</p>
+            )}
           </div>
         </Card>
         <Card className="recent-card">
@@ -574,7 +577,7 @@ export function ProfileDashboard() {
           description={
             isDemo
               ? "Sample platform ratings, displayed separately from your Z365 score. Preview links stay in this browser."
-              : "Manage your coding profiles. Ratings appear only when verification is reported by Z365."
+              : "Manage your coding profiles and see which ratings are verified or self-reported."
           }
           onClose={() => setModal(null)}
         >

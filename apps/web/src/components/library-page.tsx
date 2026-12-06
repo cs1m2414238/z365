@@ -29,6 +29,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { useWorkspace } from "@/lib/workspace-context";
+import { progressStorageKey, useDashboard } from "@/lib/dashboard-context";
 
 const icons = {
   learn: BookOpen,
@@ -71,6 +72,23 @@ const introductions = {
 };
 
 export function LibraryPage({ section }: { section: Section }) {
+  const dashboard = useDashboard();
+  const storageKey = progressStorageKey("z365.progress.v1", dashboard);
+  return (
+    <LibraryContent
+      key={storageKey}
+      section={section}
+      storageKey={storageKey}
+      demo={dashboard.source === "demo"}
+    />
+  );
+}
+
+function LibraryContent({ section, storageKey, demo }: {
+  section: Section;
+  storageKey: string | null;
+  demo: boolean;
+}) {
   const { profile, notify } = useWorkspace();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -89,9 +107,10 @@ export function LibraryPage({ section }: { section: Section }) {
   }, [section]);
 
   useEffect(() => {
+    if (!storageKey) return;
     try {
       const saved: unknown = JSON.parse(
-        localStorage.getItem("z365.progress.v1") || "{}",
+        localStorage.getItem(storageKey) || "{}",
       );
       if (saved && typeof saved === "object") {
         const checked = Object.fromEntries(
@@ -107,24 +126,25 @@ export function LibraryPage({ section }: { section: Section }) {
         setProgress(checked);
       }
     } catch {
-      /* Fall back to the sample progress. */
+      /* Use the initial progress for this workspace. */
     }
-  }, []);
+  }, [storageKey]);
 
   function stepsFor(resource: Resource) {
-    return (
-      progress[resource.id] ??
-      resource.steps
-        .map((_, index) => index)
-        .filter((index) => index < Math.floor(resource.progress / 25))
-    );
+    const saved = progress[resource.id];
+    if (saved) return saved;
+    if (!demo) return [];
+    return resource.steps
+      .map((_, index) => index)
+      .filter((index) => index < Math.floor(resource.progress / 25));
   }
   function percentFor(resource: Resource) {
     return progress[resource.id]
       ? Math.round((stepsFor(resource).length / resource.steps.length) * 100)
-      : resource.progress;
+      : demo ? resource.progress : 0;
   }
   function toggleStep(resource: Resource, index: number) {
+    if (!storageKey) return;
     const current = stepsFor(resource);
     const next = {
       ...progress,
@@ -134,7 +154,7 @@ export function LibraryPage({ section }: { section: Section }) {
     };
     setProgress(next);
     try {
-      localStorage.setItem("z365.progress.v1", JSON.stringify(next));
+      localStorage.setItem(storageKey, JSON.stringify(next));
     } catch {
       notify(
         "Progress updated for this session. Browser storage is unavailable.",
@@ -144,10 +164,10 @@ export function LibraryPage({ section }: { section: Section }) {
       notify("One more milestone. Nice work!");
   }
   function openResource(resource: Resource) {
-    router.push(`/${section}?resource=${resource.id}`, { scroll: false });
+    router.push(`/${section}?resource=${resource.id}&source=${demo ? "demo" : "api"}`, { scroll: false });
   }
   function closeResource() {
-    router.replace(`/${section}`, { scroll: false });
+    router.replace(`/${section}?source=${demo ? "demo" : "api"}`, { scroll: false });
   }
 
   const allResources = resources.filter((resource) =>
@@ -385,6 +405,7 @@ export function LibraryPage({ section }: { section: Section }) {
               >
                 <input
                   type="checkbox"
+                  disabled={!storageKey}
                   checked={stepsFor(selected).includes(index)}
                   onChange={() => toggleStep(selected, index)}
                 />
@@ -398,8 +419,9 @@ export function LibraryPage({ section }: { section: Section }) {
           <div className="checklist-note">
             <CheckCheck size={17} />
             <span>
-              This demo checklist tracks your exploration in this browser.
-              Verified completions and assessments will come from Z365 activity.
+              {demo ? "Demo checklist changes are saved in this browser."
+                : storageKey ? "Your checklist is saved for this account in this browser."
+                : "Sign in to save checklist progress."}
             </span>
           </div>
           <div className="form-actions">

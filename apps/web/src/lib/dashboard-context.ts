@@ -12,3 +12,12 @@ export function useDashboard() {
   if (!context) throw new Error("DashboardProvider is required.");
   return context;
 }
+
+export function progressStorageKey(
+  key: string,
+  dashboard: Pick<DashboardState, "source" | "record" | "canEdit">,
+) {
+  if (dashboard.source === "demo") return key;
+  if (dashboard.canEdit && dashboard.record) return `${key}.account.${dashboard.record.id}`;
+  return null;
+}

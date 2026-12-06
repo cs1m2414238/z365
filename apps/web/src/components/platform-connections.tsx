@@ -19,10 +19,24 @@ export function PlatformConnections() {
   const dashboard = useDashboard();
   const { notify } = useWorkspace();
   const [draft, setDraft] = useState<PlatformLink>({
-    platform: "github",
+    platform: "leetcode",
     handle: "",
   });
   const [error, setError] = useState("");
+  async function saveRating(event: FormEvent<HTMLFormElement>, id: string) {
+    event.preventDefault();
+    setError("");
+    const input = String(new FormData(event.currentTarget).get("rating") ?? "").trim();
+    try {
+      await dashboard.saveLeetCodeRating.mutateAsync({
+        id,
+        rating: input === "" ? null : Number(input),
+      });
+      notify(input === "" ? "Contest rating cleared." : "Self-reported contest rating saved.");
+    } catch (cause) {
+      setError(apiErrorMessage(cause));
+    }
+  }
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError("");
@@ -91,8 +105,12 @@ export function PlatformConnections() {
                   </span>
                 </strong>
                 <span>
-                  @{connection.handle} ·{" "}
-                  {connection.rating !== null &&
+                  {connection.platform === "aws" || connection.platform === "google"
+                    ? "Shared link"
+                    : `@${connection.handle}`} ·{" "}
+                  {connection.selfReportedRating != null
+                    ? `Self-reported rating ${connection.selfReportedRating.toLocaleString("en-US")}`
+                    : connection.rating !== null &&
                   connection.status === "verified"
                     ? `Rating ${connection.rating.toLocaleString("en-US")}`
                     : connection.status === "limited"
@@ -101,6 +119,25 @@ export function PlatformConnections() {
                         ? "Ownership verified"
                         : "Awaiting verification"}
                 </span>
+                {connection.platform === "leetcode" && dashboard.source === "api" && dashboard.canEdit && (
+                  <form className="profile-form" onSubmit={(event) => void saveRating(event, connection.id)}>
+                    <label>
+                      Self-reported contest rating
+                      <input
+                        type="number"
+                        name="rating"
+                        min={0}
+                        max={2147483647}
+                        step={1}
+                        defaultValue={connection.selfReportedRating ?? ""}
+                        placeholder="Enter rating or leave blank"
+                      />
+                    </label>
+                    <Button type="submit" disabled={dashboard.saveLeetCodeRating.isPending}>
+                      Save rating
+                    </Button>
+                  </form>
+                )}
                 {connection.verificationCode && dashboard.canEdit && (
                   <small className="platform-proof">
                     Add <code>{connection.verificationCode}</code> to your
@@ -202,16 +239,18 @@ export function PlatformConnections() {
               </select>
             </label>
             <label>
-              Platform username
+              Username or HTTPS profile link
               <input
                 autoComplete="off"
                 required
-                maxLength={50}
+                maxLength={500}
                 value={draft.handle}
                 onChange={(event) =>
                   setDraft({ ...draft, handle: event.target.value })
                 }
-                placeholder="Your platform handle"
+                placeholder={draft.platform === "aws" || draft.platform === "google"
+                  ? "Paste a public profile or badge link"
+                  : "Enter a username or paste a profile link"}
               />
             </label>
           </div>

@@ -132,17 +132,17 @@ describe("First visit redirection and Login page", () => {
     expect(screen.getByRole("tab", { name: /Sign in/i })).toBeTruthy();
     expect(screen.getByRole("tab", { name: /Create account/i })).toBeTruthy();
     expect(
-      screen.getByRole("button", { name: /Explore Demo as Guest/i }),
+      screen.getByRole("button", { name: "Explore Demo" }),
     ).toBeTruthy();
+    expect(screen.queryByText("Explore Demo as Guest")).toBeNull();
   });
 
   it("preserves redirect target when first-time visitor visits a deep page like /practice", async () => {
     renderApp("/practice");
 
     await screen.findByRole("heading", { name: "Welcome to Z365" });
-    // Click "Explore Demo as Guest"
     fireEvent.click(
-      screen.getByRole("button", { name: /Explore Demo as Guest/i }),
+      screen.getByRole("button", { name: "Explore Demo" }),
     );
 
     // After clicking explore, first-visit flag is marked and destination is loaded
@@ -322,7 +322,7 @@ describe("First visit redirection and Login page", () => {
     renderApp("/login");
 
     const exploreBtn = await screen.findByRole("button", {
-      name: /Explore Demo as Guest/i,
+      name: "Explore Demo",
     });
     fireEvent.click(exploreBtn);
 
@@ -349,13 +349,15 @@ describe("First visit redirection and Login page", () => {
     ).toBeTruthy();
   });
 
-  it("hides social providers that have no working sign-in endpoint", () => {
-    renderApp("/register");
-    expect(
-      screen.queryByRole("button", {
-        name: /Continue with (GitHub|Google|Apple|Facebook)/,
-      }),
-    ).toBeNull();
+  it.each(["/login", "/register"])("shows provider icons on %s while setup is pending", async (route) => {
+    renderApp(route);
+    for (const provider of ["Google", "GitHub", "Apple"]) {
+      const button = await screen.findByRole<HTMLButtonElement>("button", {
+        name: `Continue with ${provider}`,
+      });
+      expect(button.disabled).toBe(true);
+      expect(button.textContent).toBe("");
+    }
   });
 
   it("registers and signs in to an empty API profile even when the return link requested demo", async () => {
@@ -364,6 +366,10 @@ describe("First visit redirection and Login page", () => {
     mock.onPost("/auth/login").reply(204);
     renderApp("/register?redirect=%2F%3Fsource%3Ddemo");
     completeRegistrationIdentity("first@example.test", "First Developer");
+    fireEvent.click(screen.getByText("Add learning and coding profiles (optional)"));
+    fireEvent.change(screen.getByLabelText("LeetCode"), {
+      target: { value: "https://leetcode.com/u/first_dev/" },
+    });
     fireEvent.change(screen.getByLabelText(/^Username/i), {
       target: { value: "first_dev" },
     });
@@ -379,6 +385,9 @@ describe("First visit redirection and Login page", () => {
     expect(mock.history.post.map((request) => request.url)).toEqual([
       "/auth/register",
       "/auth/login",
+    ]);
+    expect(JSON.parse(mock.history.post[0].data).platformLinks).toEqual([
+      { platform: "leetcode", handle: "https://leetcode.com/u/first_dev/" },
     ]);
     expect(
       mock.history.post.every(

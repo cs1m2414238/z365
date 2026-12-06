@@ -53,6 +53,7 @@ describe("workspace navigation", () => {
       "Home",
       "Learn",
       "Practice",
+      "Questions",
       "Projects",
       "Labs",
       "Agents",

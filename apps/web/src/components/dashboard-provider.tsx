@@ -56,10 +56,14 @@ function useDashboardState() {
   const params = new URLSearchParams(location.search);
   const profileRoute =
     ["/", "/profile", "/preview"].includes(location.pathname) || Boolean(match);
+  const homeRoute = location.pathname === "/home";
+  const identityRoute =
+    homeRoute ||
+    /^\/(questions|submissions|studio|learn|practice|projects|labs|agents)(\/|$)/.test(location.pathname);
   const requestedSource =
     params.get("source") || import.meta.env.VITE_DATA_SOURCE || "api";
   const source =
-    !profileRoute || location.pathname === "/preview"
+    (!profileRoute && !identityRoute) || location.pathname === "/preview"
       ? "demo"
       : requestedSource === "demo"
         ? "demo"
@@ -100,7 +104,7 @@ function useDashboardState() {
         : ownProfile
           ? profileApi.me(signal)
           : profileApi.profile(identityKey, signal),
-    enabled: validUsername && profileRoute,
+    enabled: validUsername && (profileRoute || identityRoute),
   });
   const username = ownProfile ? identity.data?.username || "" : identityKey;
   const enabled =
@@ -268,11 +272,15 @@ function useDashboardState() {
         codechef: "https://www.codechef.com/users/",
         gfg: "https://www.geeksforgeeks.org/profile/",
         hackerrank: "https://www.hackerrank.com/",
+        aws: "https://skillbuilder.aws/",
+        google: "https://www.skills.google/",
       };
       const connection: PlatformConnection = {
         ...input,
         id: crypto.randomUUID(),
-        url: origins[input.platform] + encodeURIComponent(input.handle),
+        url: /^https:\/\//i.test(input.handle)
+          ? input.handle
+          : origins[input.platform] + encodeURIComponent(input.handle),
         status: "pending",
         rating: null,
         rank: null,
@@ -299,6 +307,14 @@ function useDashboardState() {
         );
       else await profileApi.unlinkPlatform(platform);
     },
+    onSuccess: () =>
+      queryClient.invalidateQueries({
+        queryKey: profileQueryKey(source, username, "platforms"),
+      }),
+  });
+  const saveLeetCodeRating = useMutation({
+    mutationFn: ({ id, rating }: { id: string; rating: number | null }) =>
+      profileApi.saveLeetCodeRating(id, rating),
     onSuccess: () =>
       queryClient.invalidateQueries({
         queryKey: profileQueryKey(source, username, "platforms"),
@@ -339,6 +355,7 @@ function useDashboardState() {
     saveProfile,
     linkPlatform,
     unlinkPlatform,
+    saveLeetCodeRating,
     syncPlatform,
     refresh: () =>
       Promise.all([

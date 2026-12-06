@@ -11,6 +11,9 @@ export function FirstVisitGuard({ children }: { children: ReactNode }) {
     searchParams.get("source") === "demo" || location.pathname === "/preview";
   const isAuthRoute = AUTH_PATHS.has(location.pathname);
   const isPublicProfile = /^\/u\/[^/]+\/?$/.test(location.pathname);
+  const isPublicQuestion = /^\/questions(?:\/[^/]+)?\/?$/.test(
+    location.pathname,
+  );
 
   // If visiting directly via explicit demo link, remember this visitor
   useEffect(() => {
@@ -23,6 +26,7 @@ export function FirstVisitGuard({ children }: { children: ReactNode }) {
     !isAuthRoute &&
     !isExplicitDemo &&
     !isPublicProfile &&
+    !isPublicQuestion &&
     isFirstTimeVisitor()
   ) {
     const fullPath = `${location.pathname}${location.search}`;

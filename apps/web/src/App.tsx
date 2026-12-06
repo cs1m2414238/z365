@@ -13,6 +13,50 @@ const LibraryPage = lazy(() =>
     default: module.LibraryPage,
   })),
 );
+const HomePage = lazy(() =>
+  import("@/components/home-page").then((module) => ({
+    default: module.HomePage,
+  })),
+);
+const QuestionsPage = lazy(() =>
+  import("@/components/questions-page").then((module) => ({
+    default: module.QuestionsPage,
+  })),
+);
+const QuestionDetailPage = lazy(() =>
+  import("@/components/questions-page").then((module) => ({
+    default: module.QuestionDetailPage,
+  })),
+);
+const SubmissionResultPage = lazy(() =>
+  import("@/components/questions-page").then((module) => ({
+    default: module.SubmissionResultPage,
+  })),
+);
+const SubmissionHistoryPage = lazy(() =>
+  import("@/components/questions-page").then((module) => ({
+    default: module.SubmissionHistoryPage,
+  })),
+);
+const QuestionStudio = lazy(() =>
+  import("@/components/question-studio").then((module) => ({
+    default: module.QuestionStudio,
+  })),
+);
+
+function QuestionRoute({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <p className="question-empty glass" role="status">
+          Loading your question workspace…
+        </p>
+      }
+    >
+      {children}
+    </Suspense>
+  );
+}
 
 function SectionPage() {
   const { section = "" } = useParams();
@@ -63,6 +107,60 @@ export default function App() {
 
         {/* Workspace layout routes */}
         <Route element={<WorkspaceLayout />}>
+          <Route
+            path="/questions"
+            element={
+              <QuestionRoute>
+                <QuestionsPage />
+              </QuestionRoute>
+            }
+          />
+          <Route
+            path="/questions/:id"
+            element={
+              <QuestionRoute>
+                <QuestionDetailPage />
+              </QuestionRoute>
+            }
+          />
+          <Route
+            path="/submissions"
+            element={
+              <QuestionRoute>
+                <SubmissionHistoryPage />
+              </QuestionRoute>
+            }
+          />
+          <Route
+            path="/submissions/:id"
+            element={
+              <QuestionRoute>
+                <SubmissionResultPage />
+              </QuestionRoute>
+            }
+          />
+          <Route
+            path="/studio/questions"
+            element={
+              <QuestionRoute>
+                <QuestionStudio />
+              </QuestionRoute>
+            }
+          />
+          <Route
+            path="/home"
+            element={
+              <Suspense
+                fallback={
+                  <div className="glass loading-card" role="status">
+                    Getting your workspace ready…
+                  </div>
+                }
+              >
+                <HomePage />
+              </Suspense>
+            }
+          />
           <Route path="/" element={<ProfileDashboard />} />
           <Route path="/profile" element={<ProfileDashboard />} />
           <Route path="/preview" element={<ProfileDashboard />} />

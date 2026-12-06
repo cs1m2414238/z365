@@ -84,8 +84,8 @@ export function AuthCodeEditor({
         <span className="auth-editor-file">
           <span aria-hidden="true">&lt;/&gt;</span> {selected.file}
         </span>
-        <span className="auth-editor-live">
-          <i /> LIVE PREVIEW
+        <span className="auth-editor-live" aria-hidden="true">
+          <i />
         </span>
       </div>
       <div
@@ -124,7 +124,7 @@ export function AuthCodeEditor({
       <figcaption className="auth-editor-console">
         <div>
           <Terminal size={11} />
-          <span>TERMINAL · PREVIEW</span>
+          <span>TERMINAL</span>
           <span className="auth-editor-language">{selected.language}</span>
         </div>
         <p aria-hidden="true">

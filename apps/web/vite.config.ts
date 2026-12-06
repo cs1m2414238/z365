@@ -10,6 +10,8 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },
+    // Discover the lazy profile chart before navigating from Home in dev.
+    optimizeDeps: { include: ["recharts"] },
     server: {
       strictPort: true,
       proxy: {

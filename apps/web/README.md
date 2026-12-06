@@ -79,6 +79,8 @@ Edit controls follow the server's `canEdit` response. The backend remains respon
 
 The existing learning, practice, projects, labs, and agents pages remain labeled preview screens. Later frontend milestones are the coding leaderboard, organization explorer, engineering workspace, and agent factory.
 
+The separate `/questions`, `/questions/:id`, `/submissions`, `/submissions/:id` and `/studio/questions` routes use real Question Studio APIs, without sample submissions or client-side grades. The explorer filters Official/Community/AI-assisted questions and Verified status. Every signed-in user can author community drafts; curator and reviewer controls follow server capabilities. Monaco and its workers are bundled locally. See [the question workflow and deployment gates](../../docs/question-studio.md).
+
 ## Browser storage and assets
 
 Only demo edits (`z365.profile.v1`), preview platform links (`z365.platforms.preview.v1`), exploration checklists (`z365.progress.v1`), and appearance (`z365.theme.v1`) are stored locally. API profile updates are saved through the API client. Authentication tokens are not stored by this app.
@@ -90,3 +92,9 @@ The sample avatar is bundled in `public/images/avatar.jpg`, sourced from [Unspla
 Registration guides users through email, display name, and then username/password. Back preserves the identity fields, and the real registration request is sent only from the final step. Sign-in still accepts a username or email.
 
 The left-hand editor offers Spring Boot, React, FastAPI, and Express examples. Its terminal types a greeting using the entered name (for example, “Hello, Priyanshu.”) or sign-in handle. These are illustrative examples, not executed code or authentication responses. Animation respects reduced motion and stops in hidden/mobile views. Credentials are never passed to the preview component. The dashboard layout and existing Light/Dark tokens remain shared.
+
+## Home workspace
+
+`/home` is the dedicated starting page. Focus filters link to existing sample learning paths, practice challenges, project blueprints, debugging labs, and agent concepts. Home does not present sample ratings, streaks, or completion totals as personal activity. The session checklist starts empty and persists separately under `z365.home-plan.v1`; its checkmarks are browser-only planning, not verified profile activity. If storage is unavailable, the checklist remains usable for the current session.
+
+Home reuses the existing validated identity request for connected accounts, without loading the profile's statistics panels. `/home?source=demo` remains explicitly illustrative, and navigation between Home and the coding profile preserves explicit demo mode. The profile routes and authentication flow are unchanged. Home styling is scoped in `src/styles/home.css` and uses the shared Spectrum tokens.

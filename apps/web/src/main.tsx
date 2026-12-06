@@ -12,6 +12,8 @@ import { ApiContractError } from "@/lib/api/client";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./styles/themes.css";
 import "./styles/auth.css";
+import "./styles/home.css";
+import "./styles/questions.css";
 
 const queryClient = new QueryClient({
   defaultOptions: {

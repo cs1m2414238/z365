@@ -7,12 +7,10 @@ import {
   ArrowRight,
   LogIn,
   LogOut,
-  Sparkles,
   UserPlus,
   UserRound,
   Eye,
   EyeOff,
-  LockKeyhole,
   ArrowLeft,
   Check,
 } from "lucide-react";
@@ -20,18 +18,18 @@ import { AuthStory } from "@/components/auth-story";
 import { Button } from "@/components/ui/button";
 import { ThemeSwitcher } from "@/components/theme-provider";
 import Link from "@/components/ui/link";
-import { Apple, Facebook, Github, Google } from "@/components/ui/social-icons";
+import { Apple, Github, Google } from "@/components/ui/social-icons";
 import { accountApi, apiErrorMessage } from "@/lib/api/client";
 import { registrationSchema } from "@/lib/api/schemas";
+import { platformMeta, registrationPlatforms } from "@/lib/platform-meta";
 import { workspaceDestination } from "@/lib/auth-navigation";
 import { registrationSteps, type RegistrationStep } from "@/lib/auth-preview";
 import { markVisitorAsKnown } from "@/lib/first-visit";
 
 const socialProviders = [
-  { id: "github", label: "GitHub", Icon: Github },
-  { id: "google", label: "Google", Icon: Google },
-  { id: "apple", label: "Apple", Icon: Apple },
-  { id: "facebook", label: "Facebook", Icon: Facebook },
+  { key: "VITE_OAUTH_GOOGLE_URL", label: "Google", Icon: Google },
+  { key: "VITE_OAUTH_GITHUB_URL", label: "GitHub", Icon: Github },
+  { key: "VITE_OAUTH_APPLE_URL", label: "Apple", Icon: Apple },
 ] as const;
 
 interface LoginPageProps {
@@ -40,8 +38,13 @@ interface LoginPageProps {
 
 export function LoginPage({ initialMode = "login" }: LoginPageProps) {
   const navigate = useNavigate();
+  const [platformLinks, setPlatformLinks] = useState<Record<string, string>>({});
   const location = useLocation();
   const queryClient = useQueryClient();
+  const signInOptions = socialProviders.map(({ key, ...provider }) => ({
+    ...provider,
+    endpoint: import.meta.env[key],
+  }));
 
   const [mode, setMode] = useState<"login" | "register">(initialMode);
   const [pending, setPending] = useState(false);
@@ -66,9 +69,6 @@ export function LoginPage({ initialMode = "login" }: LoginPageProps) {
       ? `${location.state.from.pathname}${location.state.from.search || ""}`
       : null) ||
     null;
-  const enabledProviders = socialProviders.filter(({ id }) =>
-    Boolean(import.meta.env[`VITE_OAUTH_${id.toUpperCase()}_URL`]),
-  );
 
   // Check if session is already active
   const settings = useQuery({
@@ -123,23 +123,6 @@ export function LoginPage({ initialMode = "login" }: LoginPageProps) {
   async function handleExploreDemo() {
     markVisitorAsKnown();
     navigate(workspaceDestination(redirectTarget, "demo"));
-  }
-
-  async function handleSocialAuth(
-    provider: "github" | "google" | "apple" | "facebook",
-  ) {
-    const envKey = `VITE_OAUTH_${provider.toUpperCase()}_URL`;
-    const endpoint = (import.meta.env as Record<string, string | undefined>)[
-      envKey
-    ];
-    if (endpoint) {
-      window.location.href = endpoint;
-      return;
-    }
-
-    setError(
-      "This sign-in provider is not configured. Use your username or email.",
-    );
   }
 
   async function handleSignOut() {
@@ -233,11 +216,16 @@ export function LoginPage({ initialMode = "login" }: LoginPageProps) {
 
     try {
       if (mode === "register") {
+        const links = registrationPlatforms.flatMap((platform) => {
+          const handle = platformLinks[platform]?.trim();
+          return handle ? [{ platform, handle }] : [];
+        });
         await accountApi.register({
           username: trimmedUsername,
           password,
           email: trimmedEmail,
           displayName: trimmedDisplayName,
+          ...(links.length ? { platformLinks: links } : {}),
         });
         // If automatic login fails, the account still exists: allow signing in again.
         setMode("login");
@@ -583,6 +571,29 @@ export function LoginPage({ initialMode = "login" }: LoginPageProps) {
                       )}
                     </div>
 
+                    {mode === "register" && registrationStep === 2 && (
+                      <details className="auth-field">
+                        <summary>Add learning and coding profiles (optional)</summary>
+                        <p className="auth-field-hint">Leave any field blank. Links are saved to your account for review and verification.</p>
+                        {registrationPlatforms.map((platform) => (
+                          <label className="auth-field" key={platform}>
+                            {platformMeta[platform].name}
+                            <input
+                              autoComplete="off"
+                              maxLength={500}
+                              placeholder={platform === "aws" || platform === "google"
+                                ? "Public profile or badge link"
+                                : "Username or profile link"}
+                              value={platformLinks[platform] ?? ""}
+                              onChange={(event) => setPlatformLinks({
+                                ...platformLinks,
+                                [platform]: event.target.value,
+                              })}
+                            />
+                          </label>
+                        ))}
+                      </details>
+                    )}
                     <div className="auth-form-actions">
                       {mode === "register" && registrationStep > 0 && (
                         <Button
@@ -619,47 +630,27 @@ export function LoginPage({ initialMode = "login" }: LoginPageProps) {
                     </div>
                   </form>
 
-                  {enabledProviders.length > 0 && (
-                    <div className="auth-social-section">
-                      <div className="auth-divider">
-                        <span>or continue with</span>
-                      </div>
-                      <div className="auth-social-grid">
-                        {enabledProviders.map(({ id, label, Icon }) => (
-                          <button
-                            key={id}
-                            type="button"
-                            className="auth-social-btn"
-                            disabled={pending}
-                            onClick={() => handleSocialAuth(id)}
-                            aria-label={`Continue with ${label}`}
-                          >
-                            <Icon size={18} />
-                            <span>{label}</span>
-                          </button>
-                        ))}
-                      </div>
+                  <div className="auth-social-section">
+                    <div className="auth-divider">
+                      <span>or continue with</span>
                     </div>
-                  )}
-
-                  <div className="auth-guest-section">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      className="auth-guest-btn"
-                      onClick={handleExploreDemo}
-                    >
-                      <Sparkles size={16} />
-                      <span>Explore Demo as Guest</span>
-                    </Button>
-                    <p className="auth-guest-hint">
-                      Take a look around with sample data.
-                    </p>
+                    <div className="auth-social-grid">
+                      {signInOptions.map(({ endpoint, label, Icon }) => (
+                        <button
+                          key={label}
+                          type="button"
+                          className="auth-social-btn"
+                          disabled={pending || !endpoint}
+                          onClick={() => { if (endpoint) window.location.assign(endpoint); }}
+                          aria-label={`Continue with ${label}`}
+                          title={endpoint ? `Continue with ${label}` : `${label} sign-in is awaiting setup`}
+                        >
+                          <Icon size={18} aria-hidden="true" />
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                  <p className="auth-privacy">
-                    <LockKeyhole size={12} /> Your profile starts private. Share
-                    when you’re ready.
-                  </p>
+
                 </>
               )}
             </div>

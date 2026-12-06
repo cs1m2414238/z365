@@ -13,6 +13,8 @@ describe("developer greeting preview", () => {
       <AuthCodeEditor mode="register" name="Priyanshu Sharma" username="" />,
     );
     expect(screen.getByRole("status").textContent).toBe("Hello, Priyanshu.");
+    expect(screen.getByText("TERMINAL")).toBeTruthy();
+    expect(screen.queryByText(/LIVE PREVIEW|TERMINAL · PREVIEW/)).toBeNull();
     for (const [framework, file] of [
       ["Spring Boot", "WelcomeController.java"],
       ["React", "Welcome.tsx"],

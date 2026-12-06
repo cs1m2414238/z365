@@ -116,6 +116,28 @@ function endpoints() {
 }
 
 describe("dashboard API and demo isolation", () => {
+  it("uses the real identity on Home without fetching profile statistics", async () => {
+    mock.onGet("/users/me").reply(200, { success: true, data: serverProfile });
+    mount("/home");
+    await waitFor(() =>
+      expect(screen.getByTestId("name").textContent).toBe("Maya Rao"),
+    );
+    expect(screen.getByTestId("source").textContent).toBe("api");
+    expect(screen.getByTestId("solved").textContent).toBe("unavailable");
+    expect(mock.history.get.map((request) => request.url)).toEqual([
+      "/users/me",
+    ]);
+  });
+
+  it("does not replace a failed Home identity with the demo user", async () => {
+    mock.onGet("/users/me").reply(401);
+    mount("/home");
+    await waitFor(() => expect(mock.history.get).toHaveLength(1));
+    expect(screen.getByTestId("source").textContent).toBe("api");
+    expect(screen.getByTestId("name").textContent).not.toBe("Aarav Mehta");
+    expect(screen.getByTestId("editable").textContent).toBe("false");
+  });
+
   it("loads the signed-in profile before requesting its activity and statistics", async () => {
     mock.onGet("/users/me").reply(200, { success: true, data: serverProfile });
     endpoints();

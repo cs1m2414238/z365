@@ -3,7 +3,7 @@
   --auth-content-width: 1040px;
   --auth-section-gap: 12px;
   --auth-column-padding: 24px;
-  --auth-card-min-height: 560px;
+  --auth-card-min-height: 536px;
   --auth-form-min-height: 300px;
   min-height: 100svh;
   display: flex;
@@ -130,24 +130,6 @@
   color: var(--muted);
   font-size: 12px;
   line-height: 1.65;
-}
-.auth-guest-hint {
-  color: var(--muted);
-  font-size: 9px;
-  line-height: 1.5;
-  text-align: right;
-}
-.auth-privacy {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  color: var(--muted);
-  font-size: 9px;
-  line-height: 1.6;
-}
-.auth-privacy svg {
-  flex-shrink: 0;
 }
 .auth-footer {
   padding-bottom: 12px;
@@ -361,14 +343,6 @@
   flex-shrink: 0;
   margin-top: 1px;
 }
-.auth-guest-section {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-}
 .auth-guest-btn {
   padding: 6px 0;
   justify-content: center;
@@ -380,7 +354,7 @@
 .auth-social-section {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 .auth-divider {
   display: flex;
@@ -397,16 +371,16 @@
   background: var(--border);
 }
 .auth-social-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  justify-content: center;
   gap: 9px;
 }
 .auth-social-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 11px;
+  width: 42px;
+  height: 42px;
   background: var(--control);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -414,8 +388,12 @@
   font-size: 11px;
   cursor: pointer;
 }
-.auth-social-btn:hover {
+.auth-social-btn:enabled:hover {
   background: var(--hover);
+}
+.auth-social-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
 }
 .auth-active-session {
   display: flex;
@@ -472,7 +450,7 @@
   .auth-page {
     --auth-column-padding: 18px;
     --auth-section-gap: 10px;
-    --auth-card-min-height: 554px;
+    --auth-card-min-height: 530px;
   }
   .auth-main {
     padding-block: 6px 8px;
@@ -520,14 +498,6 @@
   }
   .auth-footer {
     justify-content: center;
-  }
-  .auth-guest-hint {
-    text-align: center;
-  }
-  .auth-guest-section {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
   }
 }
 @media (max-width: 420px) {
@@ -874,9 +844,6 @@
   font-size: 11px;
 }
 @media (max-width: 1050px) and (min-width: 801px) {
-  .auth-editor-live {
-    display: none;
-  }
   .auth-editor-code {
     font-size: 9px;
   }
